@@ -5,18 +5,11 @@ class Settings(BaseSettings):
     app_name: str = "AI Customer Feedback Analyzer"
     database_url: str = "sqlite:///./feedback_analyzer.db"
 
-    gemini_api_key: str = ""
+    ollama_host: str = "http://localhost:11434"
 
-    # Primary Gemini model
-    gemini_model: str = "gemini-3.8-flash"
+    ollama_model: str = "gemma3:1b"
 
-    # Backup Gemini model
-    gemini_fallback_model: str = "gemini-3.5-flash"
-
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        extra="ignore"
-    )
+    ollama_fallback_model: str = "gemma3:1b"
 
 
 settings = Settings()
